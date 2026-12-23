@@ -3,12 +3,12 @@
 'use strict';
 const $ = s => document.querySelector(s), borne = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const doux = x => x * x * (3 - 2 * x), passe = (x, a, b) => doux(borne((x - a) / (b - a)));
-const calme = matchMedia('(prefers-reduced-motion:reduce)');
+const calme = matchMedia('(prefers-reduced-motion:reduce)'), assez = matchMedia('(min-height:572px)'), large = matchMedia('(max-aspect-ratio:1/1)');
 
 /* ── 1. L'entrée ──
    Toutes les coordonnées sont celles de la photographie d'origine, 3456 × 4608 pixels. */
 const entree = $('#haut'), ecran = $('#ecran'), photo = $('#e-photo'), cour = $('#e-cour'), lavis = cour.firstElementChild,
-  titre = $('#e-titre'), fin = $('#e-fin'), point = $('#e-point'), avance = $('#e-avance'), credit = $('.e-credit'),
+  titre = $('#e-titre'), actes = titre.querySelector('.acts'), fin = $('#e-fin'), point = $('#e-point'), avance = $('#e-avance'), credit = $('.e-credit'),
   pas = [...document.querySelectorAll('.e-pas')].map(e => ({ e, t: e.dataset.t.split(',').map(Number), p: e.dataset.p.split(',').map(Number) }));
 const ARCHE = [[1406,2470],[1406,2260],[1409,2221],[1421,2187],[1439,2156],[1469,2128],[1495,2115],[1521,2110],[1551,2119],[1577,2137],[1598,2156],[1618,2187],[1631,2217],[1635,2247],[1635,2466]];
 const SEUIL = [1526, 2325], LARGE = 205, HAUT = 262;
@@ -16,7 +16,7 @@ let L = 0, H = 0, cadre, debut, bout, attente = 0;
 
 function mesurer() {
   L = ecran.clientWidth; H = ecran.clientHeight;
-  const portrait = L <= H;                                   // même règle que <source media="(max-aspect-ratio:1/1)">
+  const portrait = large.matches;                            // même règle que <source media="(max-aspect-ratio:1/1)">
   cadre = portrait ? { x: 0, y: 0, l: 3456, h: 4608 } : { x: 0, y: 880, l: 3456, h: 1944 };
   debut = Math.max(L / cadre.l, H / cadre.h);                // couvre l'écran
   bout = Math.max(L / LARGE, H / HAUT) * 1.12;               // l'arche dépasse l'écran
@@ -48,17 +48,26 @@ function dessiner() {
   }
   photo.style.visibility = dedans ? 'hidden' : 'visible';
   // les textes
-  const t = 1 - passe(av, .02, .1); titre.style.opacity = t; titre.style.transform = `translateY(${(t - 1) * 40}px)`; titre.inert = t < .5;
-  avance.style.opacity = t; credit.style.opacity = 1 - passe(av, .55, .7);
+  const t = 1 - passe(av, .02, .1); titre.style.opacity = t; titre.style.transform = `translateY(${(t - 1) * 40}px)`; actes.inert = t < .5; titre.style.pointerEvents = t < .5 ? 'none' : '';
+  const v = 1 - passe(av, .55, .7); avance.style.opacity = t; credit.style.opacity = v; credit.style.visibility = v ? 'visible' : 'hidden';
   let vu = null;
-  for (const q of pas) { const a = passe(av, q.t[0] - .03, q.t[0]) * (1 - passe(av, q.t[1], q.t[1] + .03)); q.e.style.opacity = a; q.e.style.visibility = a ? 'visible' : 'hidden'; if (a > 0) vu = [q, a]; }
+  for (const q of pas) { const a = passe(av, q.t[0] - .03, q.t[0]) * (1 - passe(av, q.t[1], q.t[1] + .03)); q.e.style.opacity = a; if (a > 0) vu = [q, a]; }
   if (vu) { point.style.transform = `translate(${X(vu[0].p[0])}px,${Y(vu[0].p[1])}px)`; point.style.opacity = vu[1]; } else point.style.opacity = 0;
   const f = passe(av, .84, .93); fin.style.opacity = f; fin.style.visibility = f ? 'visible' : 'hidden'; fin.style.transform = `translateY(${(1 - f) * 30}px)`;
 }
 const demander = () => { if (!attente) attente = requestAnimationFrame(dessiner) };
-if (document.documentElement.classList.contains('anime')) {
-  addEventListener('scroll', demander, { passive: true }); new ResizeObserver(mesurer).observe(ecran); mesurer();
+// l'entrée animée demande une fenêtre assez haute : couché, un téléphone reçoit l'image fixe
+const racine = document.documentElement, anime = () => racine.classList.contains('anime');
+function regler() {
+  racine.classList.toggle('anime', assez.matches && !calme.matches);
+  if (anime()) return mesurer();
+  for (const e of [photo, cour, lavis, titre, avance, credit, point, fin, ...pas.map(p => p.e)]) e.removeAttribute('style');
+  actes.inert = false;
 }
+addEventListener('scroll', () => { if (anime()) demander() }, { passive: true });
+new ResizeObserver(() => { if (anime()) mesurer() }).observe(ecran);
+for (const r of [assez, calme]) r.addEventListener('change', regler);
+regler();
 
 /* ── 2. Le mur : 550 pierres de 100 € ── */
 const mur = $('#mur'), svg = $('#mur-svg'), don = +mur.dataset.don, objectif = +mur.dataset.objectif, TOTAL = Math.round(objectif / 100), POSEES = Math.floor(don / 100);
@@ -95,13 +104,15 @@ let offertes = 0, montre = false;
 function peindre() { rects.forEach((r, i) => { const e = i < POSEES ? 'posee' : i < POSEES + offertes ? 'votre' : ''; if (r.getAttribute('class') !== e) { r.style.animationDelay = (!montre ? i * 9 : e === 'votre' ? Math.min(i - POSEES, 40) * 14 : 0) + 'ms'; r.setAttribute('class', e) } }) }
 new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { peindre(); setTimeout(() => montre = true, 900); o.disconnect() } }, { threshold: .35 }).observe(mur);
 if (calme.matches) { peindre(); montre = true }
+addEventListener('beforeprint', () => { montre = true; peindre() });
 
 /* ── 3. Le calcul du don ── */
-const m = $('#montant'), c = $('#cout'), mv = $('#mur-v'), eur = n => n.toLocaleString('fr-FR', { maximumFractionDigits: 2, minimumFractionDigits: n % 1 ? 2 : 0 }) + ' €';
+const m = $('#montant'), c = $('#cout'), mv = $('#mur-v'), eur = n => n.toLocaleString('fr-FR', { maximumFractionDigits: 2, minimumFractionDigits: n % 1 ? 2 : 0 }) + '\u00a0€';
 $('#mur-n').textContent = `${POSEES} pierres posées sur ${TOTAL}`;
-const phrase = v => { const n = v / 100, e = Math.floor(n), max = TOTAL - POSEES; if (!(v > 0)) return 'Une pierre vaut 100 € de l’objectif.'; if (e >= max) return `${eur(v)} suffiraient à finir le mur.`; if (e < 1) return `Une pierre vaut 100 €. ${eur(v)} en posent un morceau.`; return `${eur(v)} en posent ${e === 1 ? 'une' : e} de plus, en bleu.` };
+const phrase = v => { const n = v / 100, e = Math.floor(n), max = TOTAL - POSEES; if (!(v > 0)) return 'Une pierre vaut 100\u00a0€ de l’objectif.'; if (e >= max) return `${eur(v)} suffiraient à finir le mur.`; if (e < 1) return `Une pierre vaut 100\u00a0€. ${eur(v)} en ${v < 2 ? 'pose' : 'posent'} un morceau.`; return `${eur(v)} en posent ${e === 1 ? 'une' : e} de plus, en bleu.` };
 const calc = () => { const v = parseFloat(m.value); c.textContent = v > 0 ? eur(Math.round(v * 34) / 100) + ' après réduction d’impôt' : 'Indiquez un montant'; offertes = v > 0 ? Math.min(TOTAL - POSEES, Math.max(1, Math.floor(v / 100))) : 0; mv.textContent = phrase(v); if (montre) peindre() };
 m.addEventListener('input', calc);
 document.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { m.value = b.dataset.m; calc() }));
 calc();
+addEventListener('pageshow', calc);                          // au retour arrière, le navigateur remet l'ancien montant
 }

@@ -26,7 +26,7 @@ const ETAPES = [
   e:[[-112,150,-4,'Étang'],[-120,216,-2,'Chaussée'],[-243,212,6,'Saint-Norvez']]},
  {t:'Castel-Pic', f:'relief', m:'orbite', oeil:[812,-232,34], vers:[700,-98,-24], fov:42, d:'À 700 mètres à l’est, le laser traverse les arbres. Un éperon rocheux tombe d’une vingtaine de mètres sur le Jaudy, au-dessus du moulin. La carte d’état-major écrit ici « Castel pic ». C’est le site présumé de la première forteresse. Courbes de niveau tous les mètres.',
   e:[[694,-105,-8,'Éperon, 96,7 m'],[738,-52,-33,'Moulin de Castel-Pic']]},
- {t:'La seconde motte', f:'relief', m:'orbite', oeil:[668,48,14], vers:[712,138,-27], fov:42, d:'Sur l’autre rive, en Saint-Laurent, une plate-forme longue de 50 mètres porte à son extrémité une butte ronde de 26 mètres de diamètre et de 5 mètres de haut, bordée d’un fossé. C’est la silhouette d’une motte et de sa basse-cour. Une notice signale ici une seconde motte, sous le nom de Pen-ar-C’hra.',
+ {t:'La seconde motte', f:'relief', m:'orbite', oeil:[668,48,14], vers:[712,138,-27], fov:42, d:'Sur l’autre rive, en Saint-Laurent, une plate-forme longue de 50 mètres porte à son extrémité une butte ronde de 26 mètres de diamètre et de 5 mètres de haut, bordée d’un fossé. C’est la silhouette d’une motte et de sa basse-cour. Une notice signale une seconde motte, Pen-ar-C’hra : nous proposons de la reconnaître ici.',
   e:[[719,135,-15,'Motte, 89,1 m'],[685,150,-22,'Plate-forme']]},
  {t:'Vers 1610', f:'1610', m:'orbite', oeil:[44,-74,46], vers:[1,0,1], fov:38, d:'Restitution. Olivier du Dresnay est mort entre 1599 et 1610, et le porche serait son œuvre. C’est la seule partie que l’on puisse placer à cette date, et encore par déduction. Le logis, la tour ronde et l’aile de l’est existaient peut-être : ils sont hachurés.',
   e:[[2,-12,11,'Porche, date déduite'],[-14,-5,13,'Logis, supposé'],[14.7,15,11,'Tour ronde, supposée']]},
@@ -265,11 +265,11 @@ function boucle(){requestAnimationFrame(boucle);const t=performance.now();
  if(anim?.via){const k=Math.max(0,Math.min(1,(t-anim.t0)/anim.dur)),s=k*k*(3-2*k)*(anim.via.length-1),i=Math.min(anim.via.length-2,s|0),f=s-i,p=anim.via,q=[p[Math.max(0,i-1)],p[i],p[i+1],p[Math.min(p.length-1,i+2)]],c=j=>.5*(2*q[1][j]+(q[2][j]-q[0][j])*f+(2*q[0][j]-5*q[1][j]+4*q[2][j]-q[3][j])*f*f+(3*q[1][j]-q[0][j]-3*q[2][j]+q[3][j])*f*f*f);
   vue={oeil:[c(0),c(1),Math.max(c(2),sol(c(0),c(1))+1.4)],vers:[c(3),c(4),c(5)],fov:c(6)};if(k===1){vue=anim.b;anim=0}sale=true}
  else if(anim){const k=Math.max(0,Math.min(1,(t-anim.t0)/anim.dur)),s=k*k*(3-2*k),b=anim.b,a=anim.a;vue.oeil=mix(a.oeil,b.oeil,s);vue.vers=mix(a.vers,b.vers,s);vue.fov=a.fov+(b.fov-a.fov)*s;vue.oeil[2]+=Math.sin(Math.PI*k)*anim.haut;vue.oeil[2]=Math.max(vue.oeil[2],sol(vue.oeil[0],vue.oeil[1])+1.4);if(k===1)anim=0;sale=true}
- if(lecture&&!anim&&t>lecture){lecture=t+11000;aller((etape+1)%ETAPES.length)}
+ if(lecture&&!anim&&vue&&t>lecture){lecture=t+11000;aller((etape+1)%ETAPES.length)}
  if(sale){sale=false;dessiner()}}
 
 function aller(i,sec){const s=ETAPES[i],but={oeil:[...s.oeil],vers:[...s.vers],fov:s.fov},porte=s.via&&vue&&etape>0&&etape<i&&vue.oeil[1]<-20;etape=i;reglerFond(s.f);choix.arbres=choix.bati=true;coches();
- $('#v-titre').textContent=s.t;$('#v-texte').textContent=s.d;$('#v-rang').textContent=`Étape ${i+1} sur ${ETAPES.length}`;$('#v-avant').disabled=!i;$('#v-apres').disabled=i===ETAPES.length-1;
+ $('#v-titre').textContent=s.t;$('#v-texte').textContent=s.d;$('#v-rang').textContent=`Étape ${i+1} sur ${ETAPES.length}`;if(i===ETAPES.length-1&&document.activeElement===$('#v-apres'))$('#v-avant').disabled=false,$('#v-avant').focus();if(!i&&document.activeElement===$('#v-avant'))$('#v-apres').disabled=false,$('#v-apres').focus();$('#v-avant').disabled=!i;$('#v-apres').disabled=i===ETAPES.length-1;
  document.querySelectorAll('#v-etapes button').forEach((b,k)=>b.setAttribute('aria-current',k===i?'step':'false'));$('#v-etapes').scrollTo?.({left:$('#v-etapes').children[i].offsetLeft-60,behavior:doux.matches?'auto':'smooth'});
  etiq.replaceChildren(...s.e.map(([x,y,z,t])=>{const n=document.createElement('span');n.p=[x,y,z];n.textContent=t;n.hidden=true;return n}));
  if(!vue||sec||doux.matches)vue=but,anim=0;else if(porte){const n=v=>[...v.oeil,...v.vers,v.fov];anim={via:[n(vue),...s.via,n(but)],b:but,t0:performance.now(),dur:7500}}else{const d=Math.hypot(...sub(but.oeil,vue.oeil));anim={a:{oeil:[...vue.oeil],vers:[...vue.vers],fov:vue.fov},b:but,t0:performance.now(),dur:Math.min(4200,1300+d*5),haut:Math.min(90,d*.16)}}
@@ -281,25 +281,31 @@ function coches(){$('#v-arbres').checked=choix.arbres;$('#v-bati').checked=choix
 function tourner(dx,dy){if(!vue)return;anim=0;const pied=ETAPES[etape].m==='pied',a=pied?vue.oeil:vue.vers,b=pied?vue.vers:vue.oeil,d=sub(b,a),r=Math.hypot(...d);let t=Math.atan2(d[1],d[0]),p=Math.asin(d[2]/r);const k=pied?vue.fov/46:1;t+=dx*k*(pied?1:-1);p+=dy*k;p=Math.max(pied?-.6:.06,Math.min(pied?.9:1.5,p));const n=[a[0]+r*Math.cos(p)*Math.cos(t),a[1]+r*Math.cos(p)*Math.sin(t),a[2]+r*Math.sin(p)];if(pied)vue.vers=n;else vue.oeil=n;garde();sale=true}
 function approcher(k){if(!vue)return;anim=0;if(ETAPES[etape].m==='pied'){const f=norm(sub(vue.vers,vue.oeil)),s=(1-k)*22;for(const c of[0,1]){vue.oeil[c]+=f[c]*s;vue.vers[c]+=f[c]*s}}else{const d=sub(vue.oeil,vue.vers),r=Math.max(16,Math.min(620,Math.hypot(...d)*k)),n=norm(d);vue.oeil=vue.vers.map((v,i)=>v+n[i]*r)}garde();sale=true}
 function garde(){vue.oeil[0]=Math.max(-415,Math.min(1065,vue.oeil[0]));vue.oeil[1]=Math.max(-415,Math.min(465,vue.oeil[1]));vue.oeil[2]=Math.max(vue.oeil[2],sol(vue.oeil[0],vue.oeil[1])+1.5)}
-{let p=null;cv.addEventListener('pointerdown',e=>{p=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);stop()});cv.addEventListener('pointermove',e=>{if(!p)return;tourner((e.clientX-p[0])*.005,(e.clientY-p[1])*.005);p=[e.clientX,e.clientY]});for(const t of['pointerup','pointercancel'])cv.addEventListener(t,()=>p=null)}
+// au doigt, un geste vertical fait défiler la page : la vue ne tourne qu'après un mouvement franchement horizontal
+{let p=null,pris=false;cv.addEventListener('pointerdown',e=>{if(e.button)return;p=[e.clientX,e.clientY];pris=e.pointerType!=='touch'||!!document.fullscreenElement;cv.setPointerCapture(e.pointerId);if(pris)stop()});cv.addEventListener('pointermove',e=>{if(!p)return;if(!pris){const x=Math.abs(e.clientX-p[0]),y=Math.abs(e.clientY-p[1]);if(x<8&&y<8)return;if(y>x){p=null;return}pris=true;stop();p=[e.clientX,e.clientY]}tourner((e.clientX-p[0])*.005,(e.clientY-p[1])*.005);p=[e.clientX,e.clientY]});for(const t of['pointerup','pointercancel'])cv.addEventListener(t,()=>p=null)}
 cv.addEventListener('wheel',e=>{if(!vue||!(e.ctrlKey||document.fullscreenElement))return;e.preventDefault();approcher(e.deltaY>0?1.1:.9)},{passive:false});
-cv.addEventListener('keydown',e=>{const k={ArrowLeft:[.08,0],ArrowRight:[-.08,0],ArrowUp:[0,.05],ArrowDown:[0,-.05]}[e.key];if(k){tourner(...k);e.preventDefault()}else if(e.key==='+')approcher(.85);else if(e.key==='-')approcher(1.18)});
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:[.08,0],ArrowRight:[-.08,0],ArrowUp:[0,.05],ArrowDown:[0,-.05]}[e.key];if(k){stop();tourner(...k);e.preventDefault()}else if(e.key==='+')approcher(.85);else if(e.key==='-')approcher(1.18)});
 
 function stop(){lecture=0;$('#v-lire').textContent='Lecture automatique'}
 $('#v-etapes').innerHTML=ETAPES.map((s,i)=>`<button type="button" data-i="${i}">${s.t}</button>`).join('');
 $('#v-etapes').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stop();demarrer(+b.dataset.i)}});
 for(const g of['#v-fonds','#v-temps'])$(g).addEventListener('click',e=>{const b=e.target.closest('button');if(b&&vue){choix.arbres=true;reglerFond(b.dataset.f)}});
 for(const n of['arbres','bati'])$('#v-'+n).addEventListener('change',e=>{choix[n]=e.target.checked;sale=true});
-$('#v-avant').addEventListener('click',()=>{stop();aller(etape-1)});$('#v-apres').addEventListener('click',()=>{stop();aller(etape+1)});
+$('#v-avant').addEventListener('click',()=>{stop();demarrer(etape-1)});$('#v-apres').addEventListener('click',()=>{stop();demarrer(etape+1)});
 $('#v-plus').addEventListener('click',()=>approcher(.8));$('#v-moins').addEventListener('click',()=>approcher(1.25));
-$('#v-lire').addEventListener('click',()=>{if(lecture)stop();else{lecture=performance.now()+(etape<ETAPES.length-1?600:0);$('#v-lire').textContent='Arrêter la lecture'}});
+$('#v-lire').addEventListener('click',()=>{if(lecture)stop();else{lecture=performance.now()+(etape<ETAPES.length-1?600:0);$('#v-lire').textContent='Arrêter la lecture';if(!vue)demarrer()}});
+new IntersectionObserver(e=>{if(!e[0].isIntersecting&&lecture&&vue)stop()}).observe($('#visionneuse'));
+$('#v-plein').hidden=!document.fullscreenEnabled;
 $('#v-plein').addEventListener('click',()=>{const v=$('#visionneuse');(document.fullscreenElement?document.exitFullscreen():v.requestFullscreen?.()??Promise.reject()).catch(()=>{})});
 new ResizeObserver(()=>sale=true).observe(cv);
 
-let pret=null;
-function demarrer(i=0,sec){if(vue)return aller(i,sec);if(pret)return pret;$('#v-go').disabled=true;$('#v-go').textContent='Chargement de la maquette…';
- return pret=charger().then(()=>{boite.classList.add('ouverte');aller(i,true);requestAnimationFrame(boucle);cv.focus({preventScroll:true});document.documentElement.dataset.visite='prete'}).catch(e=>{console.error(e);pret=null;$('#v-go').disabled=false;$('#v-go').textContent='Réessayer';$('#v-etat').textContent='La maquette n’a pas pu s’afficher. Elle demande un navigateur récent, avec l’accélération 3D (WebGL 2) activée.'})}
-$('#v-go').addEventListener('click',()=>demarrer());
+let pret=null,voulue=0,perdue=false;
+function demarrer(i=0,sec){voulue=i;if(vue)return aller(i,sec);if(pret)return pret;$('#v-go').disabled=true;$('#v-go').textContent='Chargement de la maquette…';
+ return pret=charger().then(()=>{boite.classList.add('ouverte');aller(voulue,true);if(lecture)lecture=performance.now()+9000;requestAnimationFrame(boucle);cv.focus({preventScroll:true});document.documentElement.dataset.visite='prete'}).catch(e=>{console.error(e);pret=null;stop();$('#v-go').disabled=false;$('#v-go').textContent='Réessayer';$('#v-etat').textContent='La maquette n’a pas pu s’afficher. Vérifiez la connexion. Il faut aussi un navigateur récent, avec l’accélération 3D (WebGL 2) activée.'})}
+$('#v-go').addEventListener('click',()=>{if(!perdue)return demarrer();history.replaceState(null,'','#visite-'+(etape+1));location.reload()});
+// la carte graphique peut reprendre la main (veille, mémoire) : on le dit, et on propose de reprendre au même endroit
+cv.addEventListener('webglcontextlost',()=>{perdue=true;stop();etiq.replaceChildren();boite.classList.remove('ouverte');$('#v-go').disabled=false;$('#v-go').textContent='Reprendre la visite';$('#v-etat').textContent='L’affichage 3D s’est interrompu.'});
 const lien=()=>{const m=/^#visite-(\d+)$/.exec(location.hash);if(m&&ETAPES[m[1]-1]){boite.scrollIntoView({block:'center'});demarrer(m[1]-1,true)}};
 addEventListener('hashchange',lien);lien();
+document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#visite-"]');if(a&&a.hash===location.hash)lien()});
 }

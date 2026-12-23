@@ -20,11 +20,12 @@ Le montant figure aussi dans `en.html` et dans le journal.
 - `index.html` et `accueil.js` : l'accueil, l'entrée par le porche, le mur de 550 pierres.
 - `visite.js` et `visite-donnees.js` : la maquette en relief et ses données (relief, plans, photographies).
 - `style.css` et `polices/` : la mise en page et les caractères.
+- les pages : `histoire` est dans l'accueil ; puis `images`, `actes`, `1789`, `seigneurie`, `familles`, `sceaux`, `voisins`, `recherche`, `sources`, `journal`, `gwerz`, et deux résumés, `en` et `br`.
 - `images/` : photographies, plans, fac-similés et lavis tirés de la maquette.
 
 ## Publier avec GitHub Pages
 
-Dans le dépôt : *Settings*, puis *Pages*, puis *Deploy from a branch*, branche `main`, dossier `/ (root)`. Avec un compte gratuit, le dépôt doit être public. Une fois l'adresse connue, écrivez-la en entier devant `images/porche-detail.jpg` dans la balise `og:image` de `index.html`, pour que l'image paraisse quand on partage le lien.
+Dans le dépôt : *Settings*, puis *Pages*, puis *Deploy from a branch*, branche `main`, dossier `/ (root)`. Avec un compte gratuit, le dépôt doit être public. Le site paraît alors à l'adresse `https://julienved.github.io/manoir-roche-huon/`. Si vous changez de compte ou de nom de dépôt, corrigez cette adresse dans la balise `og:image` de `index.html` : c'est l'image qui paraît quand on partage le lien.
 
 ## Droits
 
