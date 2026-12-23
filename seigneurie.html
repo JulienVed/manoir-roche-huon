@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>La seigneurie de la Roche-Huon sur la carte</title>
+<meta name="description" content="Carte interactive des biens, moulins, églises et noms de lieux de la seigneurie de la Roche-Huon, à Bégard, sur fond d'état-major.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="images/icone.svg" type="image/svg+xml">
+<link rel="preload" href="polices/jacques-francois-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Pages"><div class="in">
+<a class="nom" href="index.html">La Roche-Huon</a>
+<a class="don-nav" href="index.html#soutenir">Soutenir</a>
+<div class="scroll"><a href="index.html#visite">Visite 3D</a><a href="index.html#histoire">Histoire</a><a href="images.html">Images</a><a href="actes.html">Actes</a><a href="1789.html">1789</a><a href="seigneurie.html" aria-current="page">Seigneurie</a><a href="familles.html">Familles</a><a href="voisins.html">Voisins</a><a href="recherche.html">Recherche</a><a href="sources.html">Sources</a><a href="journal.html">Journal</a></div>
+</div></nav>
+<main>
+<header class="entete band"><div class="in"><div class="tete"><h1>Une seigneurie le long du Jaudy</h1>
+<p>Vingt-quatre lieux tirés des actes, des notices et des noms encore en usage. Quatre des six terres connues hors du siège se suivent à moins de 510 mètres du Jaudy, sur moins de trois kilomètres. S’y ajoutent les moulins. La seigneurie paraît suivre la rivière.</p></div></div></header>
+<section class="band"><div class="in">
+<div class="carte"><div class="fixe">
+<div class="reg" style="margin:0 0 12px;grid-template-columns:auto"><div class="pas" role="group" aria-label="Échelle de la carte"><button type="button" data-v="proche" aria-pressed="true">Autour du manoir</button><button type="button" data-v="large" aria-pressed="false">Toute la seigneurie</button></div></div>
+<div id="fond"><img id="fond-img" src="images/carte-proche.jpg" width="1400" height="1680" alt="Carte d'état-major du XIXe siècle, avec les lieux numérotés de la liste"></div><div id="bulle" role="status">Choisissez un numéro sur la carte ou dans la liste.</div>
+<p class="petit" style="margin-top:10px">Fond : carte de l’état-major, 1820-1866, IGN<sup><a href="sources.html#s27" title="Carte de l’état-major au 1/40 000, minutes en couleurs, 1820-1866, IGN.">27</a></sup>. Noms actuels : BD TOPO de l’IGN. Points posés à quelques dizaines de mètres près. Les numéros 2, 3 et 10, trop proches, sont écartés pour rester lisibles.</p>
+</div><div>
+<h2 style="font-size:26px;margin:0 0 10px">Le siège et ses défenses</h2>
+<ol class="lieux">
+<li id="manoir" data-x="239317" data-y="6854825" data-c="a"><button type="button" class="num" aria-label="Montrer Manoir de la Roche-Huon sur la carte">1</button><b>Manoir de la Roche-Huon</b><p>Roc’h Huon pour l’IGN. La cour, l’étang et l’allée.</p><span class="deg a">Attesté</span></li>
+<li id="castel-pic" data-x="240011" data-y="6854720" data-c="d"><button type="button" class="num" aria-label="Montrer Castel-Pic sur la carte">2</button><b>Castel-Pic</b><p>Éperon au-dessus du Jaudy, siège présumé de la première forteresse. Les aveux citent un « ancien château » jusqu’à la Révolution<sup><a href="sources.html#s10" title="« Manoir de la Roche-Huon », Wikipédia, consulté le 23 décembre 2026.">10</a></sup>.</p><span class="deg d">Déduit</span></li>
+<li id="pen-an-chra" data-x="240036" data-y="6854960" data-c="s"><button type="button" class="num" aria-label="Montrer Butte face à Castel-Pic sur la carte">3</button><b>Butte face à Castel-Pic</b><p>Silhouette de motte, sur la rive de Saint-Laurent. L’état-major écrit « Pen an chra » juste au sud-est, ce qui s’accorde avec la « seconde motte » de Pen-ar-C’hra<sup><a href="sources.html#s10" title="« Manoir de la Roche-Huon », Wikipédia, consulté le 23 décembre 2026.">10</a>, <a href="sources.html#s27" title="Carte de l’état-major au 1/40 000, minutes en couleurs, 1820-1866, IGN.">27</a></sup>.</p><span class="deg s">Supposé</span></li>
+</ol>
+<h2 style="font-size:26px;margin:0 0 10px">Terres et manoirs</h2>
+<ol class="lieux">
+<li id="trobescond" data-x="239889" data-y="6852609" data-c="a"><button type="button" class="num" aria-label="Montrer Trobescond, en Saint-Laurent sur la carte">4</button><b>Trobescond, en Saint-Laurent</b><p>À Yvon Jagu en 1535, à Pierre de la Roche-Huon en 1583, puis aux du Dresnay<sup><a href="sources.html#s7" title="« Saint-Laurent », InfoBretagne : seigneurie de Trobescond.">7</a></sup>. Le droit de guet dans la paroisse y était attaché<sup><a href="sources.html#s10" title="« Manoir de la Roche-Huon », Wikipédia, consulté le 23 décembre 2026.">10</a></sup>.</p><span class="deg a">Attesté</span></li>
+<li id="saint-illio" data-x="239806" data-y="6853040" data-c="r"><button type="button" class="num" aria-label="Montrer Saint-Illio, en Saint-Laurent sur la carte">5</button><b>Saint-Illio, en Saint-Laurent</b><p>Manoir compté parmi les biens de la famille<sup><a href="sources.html#s10" title="« Manoir de la Roche-Huon », Wikipédia, consulté le 23 décembre 2026.">10</a></sup>.</p><span class="deg r">Rapporté</span></li>
+<li id="le-faut" data-x="240194" data-y="6852982" data-c="d"><button type="button" class="num" aria-label="Montrer Le Faut, en Saint-Laurent sur la carte">6</button><b>Le Faut, en Saint-Laurent</b><p>Hector du Dresnay s’en dit seigneur<sup><a href="sources.html#s13" title="Jean-Baptiste de Courcelles, Histoire généalogique et héraldique des pairs de France, t. X, 1829, article « du Dresnay », p. 12-16. Analyse d’actes…">13</a></sup>. L’état-major écrit « le Fot bras » et l’IGN « Fot Braz », seul nom proche dans la paroisse.</p><span class="deg d">Déduit</span></li>
+<li id="keranforest" data-x="240568" data-y="6854567" data-c="r"><button type="button" class="num" aria-label="Montrer Keranforest, en Saint-Laurent sur la carte">7</button><b>Keranforest, en Saint-Laurent</b><p>Manoir compté parmi les biens de la famille<sup><a href="sources.html#s10" title="« Manoir de la Roche-Huon », Wikipédia, consulté le 23 décembre 2026.">10</a></sup>.</p><span class="deg r">Rapporté</span></li>
+<li id="trevoazan" data-x="240100" data-y="6862100" data-c="d"><button type="button" class="num" aria-label="Montrer Trévoazan-Salliou, en Prat sur la carte">8</button><b>Trévoazan-Salliou, en Prat</b><p>La « métairie noble de Tregoazan » vendue à Olivier du Dresnay en 1587<sup><a href="sources.html#s13" title="Jean-Baptiste de Courcelles, Histoire généalogique et héraldique des pairs de France, t. X, 1829, article « du Dresnay », p. 12-16. Analyse d’actes…">13</a></sup>. Le bien le plus éloigné, à sept kilomètres.</p><span class="deg d">Déduit</span></li>
+<li id="brelidy" data-x="242420" data-y="6858390" data-c="a"><button type="button" class="num" aria-label="Montrer Bois de Brélidy sur la carte">9</button><b>Bois de Brélidy</b><p>En 1785, le garde-bois du vicomte de la Crochais y constate des hêtres émondés<sup><a href="sources.html#s5" title="Cahier de doléances de Saint-Norvez, 1er avril 1789, dans Cahiers de doléances de la sénéchaussée de Rennes, t. IV, texte annoté, notices de Brélidy,…">5</a></sup>. Le point marque le bourg.</p><span class="deg a">Attesté</span></li>
+</ol>
+<h2 style="font-size:26px;margin:0 0 10px">Moulins</h2>
+<ol class="lieux">
+<li id="moulin-pic" data-x="240047" data-y="6854790" data-c="d"><button type="button" class="num" aria-label="Montrer Moulin de Castel-Pic sur la carte">10</button><b>Moulin de Castel-Pic</b><p>« Moulin de Château-Pic » dans un acte de 1786, classé avec les papiers du vicomte de la Crochais<sup><a href="sources.html#s5" title="Cahier de doléances de Saint-Norvez, 1er avril 1789, dans Cahiers de doléances de la sénéchaussée de Rennes, t. IV, texte annoté, notices de Brélidy,…">5</a></sup>.</p><span class="deg d">Déduit</span></li>
+<li id="vieux-guingamp" data-x="239921" data-y="6855408" data-c="a"><button type="button" class="num" aria-label="Montrer Moulin du Vieux-Guingamp sur la carte">11</button><b>Moulin du Vieux-Guingamp</b><p>À la seigneurie de Guingamp. En 1740, son meunier dispute des clients aux meuniers de la Crochais<sup><a href="sources.html#s5" title="Cahier de doléances de Saint-Norvez, 1er avril 1789, dans Cahiers de doléances de la sénéchaussée de Rennes, t. IV, texte annoté, notices de Brélidy,…">5</a></sup>.</p><span class="deg a">Attesté</span></li>
+<li id="frot" data-c="s"><button type="button" class="num" aria-label="Montrer Moulin du Frot sur la carte">12</button><b>Moulin du Frot</b><p>« En Saint-Norvez », loué contre du grain et douze douzaines d’anguilles<sup><a href="sources.html#s5" title="Cahier de doléances de Saint-Norvez, 1er avril 1789, dans Cahiers de doléances de la sénéchaussée de Rennes, t. IV, texte annoté, notices de Brélidy,…">5</a></sup>. Le nom a disparu des cartes. Toute indication est la bienvenue.</p><span class="deg s">Non localisé</span></li>
+</ol>
+<h2 style="font-size:26px;margin:0 0 10px">Églises et abbayes</h2>
+<ol class="lieux">
+<li id="saint-norvez" data-x="239072" data-y="6855037" data-c="a"><button type="button" class="num" aria-label="Montrer Saint-Norvez sur la carte">13</button><b>Saint-Norvez</b><p>Église fondée par les seigneurs, vendue en 1810. Le hameau garde le nom. L’emplacement exact de l’édifice reste à retrouver.</p><span class="deg a">Attesté</span></li>
+<li id="trezelan" data-x="239590" data-y="6857076" data-c="a"><button type="button" class="num" aria-label="Montrer Trézélan sur la carte">14</button><b>Trézélan</b><p>Paroisse de la Roche-Huon jusqu’en 1793.</p><span class="deg a">Attesté</span></li>
+<li id="le-rest" data-x="239014" data-y="6857570" data-c="r"><button type="button" class="num" aria-label="Montrer Le Rest, en Trézélan sur la carte">15</button><b>Le Rest, en Trézélan</b><p>Un portail daté de 1615 y viendrait de Saint-Norvez<sup><a href="sources.html#s10" title="« Manoir de la Roche-Huon », Wikipédia, consulté le 23 décembre 2026.">10</a></sup>.</p><span class="deg r">Rapporté</span></li>
+<li id="palacret" data-x="240002" data-y="6853741" data-c="a"><button type="button" class="num" aria-label="Montrer Le Palacret sur la carte">16</button><b>Le Palacret</b><p>Commanderie hospitalière voisine, avec laquelle la famille aurait eu des liens étroits<sup><a href="sources.html#s10" title="« Manoir de la Roche-Huon », Wikipédia, consulté le 23 décembre 2026.">10</a></sup>.</p><span class="deg a">Attesté</span></li>
+<li id="begard" data-x="236668" data-y="6855327" data-c="a"><button type="button" class="num" aria-label="Montrer Abbaye de Bégard sur la carte">17</button><b>Abbaye de Bégard</b><p>Elle fournit des aveux à la seigneurie de la Rochehuon<sup><a href="sources.html#s8" title="Archives départementales des Côtes-d’Armor, inventaire de l’abbaye de Bégard, H 88 à H 198.">8</a></sup>. Les moines tenaient donc d’elle certains biens.</p><span class="deg a">Attesté</span></li>
+</ol>
+<h2 style="font-size:26px;margin:0 0 10px">Où sont les archives des héritiers</h2>
+<ol class="lieux">
+<li id="kernabat" data-x="244005" data-y="6848058" data-c="d"><button type="button" class="num" aria-label="Montrer Kernabat, en Plouisy sur la carte">18</button><b>Kernabat, en Plouisy</b><p>Seigneurie des Acigné. Son chartrier contient des titres de la Roche-Huon<sup><a href="sources.html#s22" title="« Chronique des archives, 1930 et 1931 », Bulletin philologique et historique, p. 342-343.">22</a></sup>. « Kernabas » pour l’IGN.</p><span class="deg d">Déduit</span></li>
+<li id="carnavalet" data-x="246843" data-y="6857500" data-c="d"><button type="button" class="num" aria-label="Montrer Carnavalet, en Saint-Clet sur la carte">19</button><b>Carnavalet, en Saint-Clet</b><p>Seigneurie de Jean d’Acigné, époux de Jeanne du Dresnay. L’IGN y garde le moulin de Kernavalet. Une notice place le fief à Quemper-Guézennec, la paroisse voisine : le siège exact est à vérifier. Le nom est passé au <a href="voisins.html#carnavalet">musée parisien</a>.</p><span class="deg d">Déduit</span></li>
+</ol>
+<h2 style="font-size:26px;margin:0 0 10px">Ce que disent les noms</h2>
+<ol class="lieux">
+<li id="roch-uhelan" data-x="239276" data-y="6854436" data-c="s"><button type="button" class="num" aria-label="Montrer Roc’h Huon Uhelañ sur la carte">20</button><b>Roc’h Huon Uhelañ</b><p>« La Roche-Huon d’en haut », à 400 m au sud. Ferme issue d’un partage du domaine ?</p><span class="deg s">À interpréter</span></li>
+<li id="ale-gozh" data-x="239107" data-y="6853993" data-c="s"><button type="button" class="num" aria-label="Montrer An Ale Gozh sur la carte">21</button><b>An Ale Gozh</b><p>« La vieille allée », à 850 m au sud. Une avenue plus longue que l’allée actuelle ? Le tracé est à chercher sur les plans de 1819 et de 1848.</p><span class="deg s">À interpréter</span></li>
+<li id="porzh-beleg" data-x="239048" data-y="6855371" data-c="s"><button type="button" class="num" aria-label="Montrer Porzh an Beleg sur la carte">22</button><b>Porzh an Beleg</b><p>« La cour du prêtre », au nord de Saint-Norvez. Ancien presbytère de la trève ?</p><span class="deg s">À interpréter</span></li>
+<li id="gozh-ker" data-x="239746" data-y="6855264" data-c="s"><button type="button" class="num" aria-label="Montrer Ar Gozh Kêr sur la carte">23</button><b>Ar Gozh Kêr</b><p>« Le vieux village », ou l’ancienne demeure, à 600 m au nord-est.</p><span class="deg s">À interpréter</span></li>
+</ol>
+<h2 style="font-size:26px;margin:0 0 10px">Un voisin à comparer</h2>
+<ol class="lieux">
+<li id="coatgouray" data-x="240140" data-y="6857286" data-c="a"><button type="button" class="num" aria-label="Montrer Coatgouray, en Trézélan sur la carte">24</button><b>Coatgouray, en Trézélan</b><p>Même paroisse, même rivière, 2,6 km au nord. Un logis-porte vers 1400 et un colombier conservé, inscrits aux monuments historiques<sup><a href="sources.html#s30" title="Coatgouray, en Bégard : notice de protection PA22000059, et dossier d’Inventaire IA00002901.">30</a></sup>. Voir <a href="voisins.html#porches">la comparaison des porches</a>.</p><span class="deg a">Attesté</span></li>
+</ol>
+</div></div>
+</div></section>
+<section class="band lav"><div class="in">
+<div class="tete"><h2>Ce que la carte fait apparaître</h2><p>Lecture proposée pour ce site. Elle repose sur une liste de biens encore incomplète. Le minu Ladvocat et l’aveu de 1700 la compléteront ou la corrigeront.</p></div>
+<div class="duo" style="margin-top:0"><div><h3>La rivière d’abord</h3><p>Trobescond, Saint-Illio, le Faut, Castel-Pic et son moulin bordent le Jaudy ou le dominent. Keranforest est à un demi-kilomètre. Le contrôle des gués et des moulins a pu compter autant que les terres.</p></div>
+<div><h3>Deux paroisses</h3><p>Le manoir est en Trézélan, la plupart des terres sont en Saint-Laurent. L’achat de Trobescond, vers 1560, ancre la famille dans cette paroisse et lui donne des honneurs dans l’église<sup><a href="sources.html#s10" title="« Manoir de la Roche-Huon », Wikipédia, consulté le 23 décembre 2026.">10</a></sup>.</p></div>
+<div><h3>Des moines et des hospitaliers</h3><p>L’abbaye de Bégard est à moins de trois kilomètres, le Palacret à 1,3 kilomètre. Les archives des deux maisons sont donc des sources de premier rang sur la Roche-Huon.</p></div></div>
+</div></section>
+<script>
+{
+const V={proche:[237700,6856520,3600,4320,'carte-proche.jpg'],large:[235300,6862900,13000,15600,'carte-seigneurie.jpg']};
+const F=document.getElementById('fond'),I=document.getElementById('fond-img'),B=document.getElementById('bulle'),L=[...document.querySelectorAll('.lieux li')];let v='proche',choisi=null;
+const E={1:'-15px 9px',2:'0 -9px',9:'15px 5px'};
+const boutons=L.map((l,i)=>{if(!l.dataset.x)return null;const b=document.createElement('button');b.type='button';b.textContent=i+1;b.className=l.dataset.c;b.setAttribute('aria-label',l.querySelector('b').textContent);b.addEventListener('click',()=>montrer(l,true));F.append(b);return b});
+function placer(){const[x,y,w,h,f]=V[v];I.src='images/'+f;boutons.forEach((b,i)=>{if(!b)return;const X=(L[i].dataset.x-x)/w*100,Y=(y-L[i].dataset.y)/h*100;b.style.left=X+'%';b.style.top=Y+'%';b.style.translate=E[i]||'0';b.hidden=X<1||X>99||Y<1||Y>99;b.setAttribute('aria-pressed',L[i]===choisi)});document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
+function dedans(l){const[x,y,w,h]=V[v];return l.dataset.x>x&&l.dataset.x-x<w&&l.dataset.y<y&&y-l.dataset.y<h}
+function montrer(l,liste){choisi=l;L.forEach(k=>k.classList.toggle('vu',k===l));const n=l.querySelector('b').textContent;if(!l.dataset.x){B.textContent=n+' : emplacement inconnu.';placer();return}if(!dedans(l))v='large';placer();B.textContent=n+'. '+l.querySelector('.deg').textContent+'.';const r=l.getBoundingClientRect();if(liste&&matchMedia('(min-width:901px)').matches&&(r.top<70||r.bottom>innerHeight))l.scrollIntoView({block:'center'});if(!liste&&matchMedia('(max-width:900px)').matches)F.scrollIntoView({block:'center'})}
+L.forEach(l=>l.querySelector('.num').addEventListener('click',()=>montrer(l)));
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{v=b.dataset.v;placer()}));
+placer();const c=location.hash&&document.getElementById(location.hash.slice(1));if(c&&L.includes(c))montrer(c,true);
+}
+</script>
+</main>
+<footer class="pied band"><div class="in">
+<div><strong>Manoir de la Roche-Huon</strong><p>La Roche-Huon, 22140 Bégard, Côtes-d’Armor.</p><p>Les dons sont recueillis par la seule Fondation du patrimoine, sur <a href="https://www.fondation-patrimoine.org/les-projets/manoir-de-la-roche-huon-a-begardm-et-mme-hablot/103222">sa page officielle</a>.</p></div>
+<div><p><a href="sources.html#credits">Crédits des images</a> · <a href="sources.html">Sources</a> · <a href="journal.html">Journal</a></p><p class="langues"><a href="index.html" lang="fr">Français</a> <a href="en.html" lang="en">English</a> <a href="br.html" lang="br">Brezhoneg</a></p></div>
+</div></footer>
+</body>
+</html>
